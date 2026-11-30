@@ -179,6 +179,17 @@ $mdc-festivity-section-icons: (
     }
 }
 
+// Nas perguntas com componente próprio do plugin, a nota vem logo abaixo do título, antes da resposta.
+.field:has(> .mdc-acting-field, > .mdc-festivity-choices, > .mdc-festivity-agenda, > .mdc-festivity-field, > .mdc-festivity-masters, > .mdc-festivity-period, > .mdc-festivity-years) {
+    > .field__title {
+        order: -2;
+    }
+
+    > .field__description {
+        order: -1;
+    }
+}
+
 // A nota aberta pelo "?", no box creme com a barra da cor primária.
 .field__description.mdc-help-text {
     display: block;

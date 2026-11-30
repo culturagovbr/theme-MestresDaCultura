@@ -142,3 +142,59 @@ $mdc-festivity-section-icons: (
         margin-top: 0;
     }
 }
+
+// O título da pergunta corre como texto: o "*obrigatório" e o "?" seguem a última palavra.
+.registration-form .field__title {
+    display: block;
+
+    .required {
+        margin-left: size(6);
+        white-space: nowrap;
+    }
+}
+
+// O "?" que abre e fecha a nota da pergunta ou do anexo (registration-help.js, do plugin MDC).
+.mdc-help {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: size(18);
+    height: size(18);
+    margin-left: size(8);
+    padding: 0;
+    border: 1.5px solid var(--mc-primary-500);
+    border-radius: 50%;
+    background: var(--mc-white);
+    color: var(--mc-primary-500);
+    font: 700 #{size(12)}/1 var(--mc-font-body);
+    vertical-align: size(-3);
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-expanded='true'] {
+        background: var(--mc-primary-500);
+        color: var(--mc-white);
+    }
+}
+
+// A nota aberta pelo "?", no box creme com a barra da cor primária.
+.field__description.mdc-help-text {
+    display: block;
+    margin: size(6) 0 size(10);
+    padding: size(10) size(14);
+    border: 1px solid $cream-dark;
+    border-left: size(4) solid var(--mc-primary-500);
+    border-radius: size(6);
+    background: $cream;
+    color: $navy;
+    font-size: size(13);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+// O arquivo escolhido na janela de envio do anexo (registration-files.js, do plugin MDC).
+.mdc-chosen-file {
+    margin: 0;
+    font-size: size(14);
+}

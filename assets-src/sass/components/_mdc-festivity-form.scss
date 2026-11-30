@@ -215,6 +215,11 @@
     }
 }
 
+// Período habitual (mdc-festivity-period): cada mês separado das periodicidades e do mês anterior.
+.mdc-festivity-period > .field {
+    margin-top: size(16);
+}
+
 // Os anos com recursos (mdc-festivity-years): botões que se marcam como as etiquetas da Atuação.
 .mdc-festivity-years {
     margin: 0;

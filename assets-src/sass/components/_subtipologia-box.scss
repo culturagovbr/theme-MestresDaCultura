@@ -5,10 +5,8 @@
     margin-top: size(8);
     padding: size(12) size(16);
 
-    &__title {
-        color: var(--mc-gray-700);
-        display: block;
-        font-size: size(12);
-        font-weight: 700;
+    // No celular, cada nível entra menos, para o texto caber até a Atividade.
+    @media (max-width: 600px) {
+        padding: size(10) size(8) size(10) size(10);
     }
 }

@@ -44,6 +44,19 @@
     display: flex;
     flex-direction: column;
 
+    // O nome do nível com o "?" da explicação.
+    &__title {
+        color: var(--mc-gray-700);
+        display: block;
+        font-size: size(12);
+        font-weight: 700;
+        margin-bottom: size(4);
+    }
+
+    .mdc-help-text {
+        margin-top: 0;
+    }
+
     // O "Outro" é um .field como os demais; só se afasta das opções acima dele.
     & > .field {
         margin-top: size(8);

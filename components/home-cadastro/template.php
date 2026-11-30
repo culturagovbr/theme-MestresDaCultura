@@ -12,7 +12,7 @@ $this->import('mc-icon');
     <div class="section-card">
         <div class="section-card__title">
             <mc-icon name="master"></mc-icon>
-            <?= $this->text('title-mestre', i::__('Sou mestre ou mestra')) ?>
+            <?= $this->text('title-mestre', i::__('Sou mestra ou mestre')) ?>
         </div>
         <p class="section-card__subtitle"><?= $this->text('description-mestre', i::__('Cadastre-se na Rede Nacional e gere seu portfólio automaticamente.')) ?></p>
         <a class="button button--secondary button--large" href="<?= $app->createUrl('mdc', 'index') ?>"><?php i::_e('Fazer meu cadastro') ?></a>

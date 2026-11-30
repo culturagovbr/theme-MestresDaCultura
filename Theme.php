@@ -30,7 +30,7 @@ class Theme extends \MapasCulturais\Themes\BaseV2\Theme
             'label' => i::__('Mestras e Mestres'),
             'column' => 'left',
             'items' => [
-                ['route' => 'mdc/index', 'icon' => 'master', 'label' => i::__('Cadastro de Mestres e Mestras')],
+                ['route' => 'mdc/index', 'icon' => 'master', 'label' => i::__('Cadastro de Mestras e Mestres')],
             ],
         ];
         $festejos = [

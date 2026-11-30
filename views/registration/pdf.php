@@ -21,7 +21,12 @@ if ($logoImage) {
     }
 }
 
-$siteName = $app->config['logo.title'] . ' ' . $app->config['logo.subtitle'];
+// O nome da política em maiúsculas e, na ficha das mestras, o programa logo abaixo.
+$siteName = mb_strtoupper(str_replace('&', i::__('E'), preg_replace('/\s+/', ' ', $app->config['logo.title'] . ' ' . $app->config['logo.subtitle'])));
+$program = class_exists(\MDC\Services\ProgramOpportunities::class) ? new \MDC\Services\ProgramOpportunities : null;
+$programName = $program?->includes($registration) && !$program->isFestivityOpportunity($registration->opportunity)
+    ? i::__('Programa Rede Nacional de Mestras e Mestres')
+    : '';
 
 $registration->opportunity->registerRegistrationMetadata();
 $pdf = new RegistrationPdf($registration);
@@ -52,6 +57,11 @@ $attachments = $pdf->attachmentsIndex();
             font-weight: bold;
             color: #222;
             margin: 10px 0;
+        }
+        .logo-container .program-name {
+            font-size: 13pt;
+            color: #222;
+            margin: 0 0 10px;
         }
         .header { margin-bottom: 30px; border-bottom: 2px solid #333; padding-bottom: 15px; }
         .header h1 { margin: 0; font-size: 18pt; color: #222; }
@@ -89,6 +99,9 @@ $attachments = $pdf->attachmentsIndex();
         <img src="data:<?= $mimeType ?>;base64,<?= $imageData ?>" alt="Logo">
     <?php endif; ?>
     <div class="site-name"><?= htmlspecialchars($siteName) ?></div>
+    <?php if ($programName): ?>
+        <div class="program-name"><?= htmlspecialchars($programName) ?></div>
+    <?php endif; ?>
 </div>
 <?php $this->applyTemplateHook('registration-pdf-logo', 'after'); ?>
 

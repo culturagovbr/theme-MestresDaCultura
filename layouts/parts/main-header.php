@@ -53,13 +53,6 @@ $current_controller = $this->controller?->id;
                     </a>
                 </li>
 
-                <li>
-                    <a href="<?= $app->createUrl('mdc', 'index') ?>" class="mc-header-menu--item">
-                        <span class="icon"> <mc-icon name="master"></mc-icon> </span>
-                        <p class="label"> <?php i::_e('Cadastro de<br>Mestres e Mestras') ?> </p>
-                    </a>
-                </li>
-
                 <?php // A busca de festejos (plugin MDC, /festejos-populares/), ativa também na página de um festejo. ?>
                 <li>
                     <a href="<?= $app->createUrl('mdc', 'festivities') ?>" class="mc-header-menu--item<?= ($current_controller === 'mdc' && $this->controller?->action === 'festivities') || $current_controller === 'event' ? ' active' : '' ?>">
@@ -67,15 +60,6 @@ $current_controller = $this->controller?->id;
                         <p class="label"> <?php i::_e('Festejos Populares<br>do Brasil') ?> </p>
                     </a>
                 </li>
-
-                <?php // O cadastro de festejo (plugin MDC, /cadastrar-festejo/). ?>
-                <li>
-                    <a href="<?= $app->createUrl('mdc', 'festivity') ?>" class="mc-header-menu--item">
-                        <span class="icon"> <mc-icon name="registration"></mc-icon> </span>
-                        <p class="label"> <?php i::_e('Cadastro de<br>Festejos Populares') ?> </p>
-                    </a>
-                </li>
-
 
                 <?php $this->applyTemplateHook('mc-header-menu', 'end') ?>
             </template>

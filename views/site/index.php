@@ -15,8 +15,8 @@ $this->import('
 <home-banner></home-banner>
 
 <div class="container">
-    <home-mestres></home-mestres>
     <home-cadastro></home-cadastro>
+    <home-mestres></home-mestres>
     <home-festejos></home-festejos>
     <mdc-network-map></mdc-network-map>
 </div>

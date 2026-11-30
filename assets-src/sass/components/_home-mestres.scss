@@ -1,4 +1,6 @@
 .home-mestres {
+    grid-column: 1 / -1;
+
     &__title {
         font-size: size(22);
         margin-bottom: size(20);

@@ -27,7 +27,7 @@ class Theme extends \MapasCulturais\Themes\BaseV2\Theme
 
         // Os grupos do programa no menu do painel: o cadastro de mestra e os festejos, com os locais da agenda.
         $mestres = [
-            'label' => i::__('Mestras e Mestres'),
+            'label' => i::__('Rede Nacional de Mestras e Mestres'),
             'column' => 'left',
             'items' => [
                 ['route' => 'mdc/index', 'icon' => 'master', 'label' => i::__('Cadastro de Mestras e Mestres')],

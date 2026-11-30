@@ -17,6 +17,20 @@
         align-self: flex-start;
     }
 
+    &__top {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: size(12);
+        justify-content: space-between;
+    }
+
+    &__intro {
+        color: var(--mc-gray-700);
+        font-size: size(14);
+        margin: 0;
+    }
+
     &__count {
         color: var(--mc-gray-700);
         font-size: size(14);

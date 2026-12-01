@@ -34,10 +34,10 @@ $this->import('
                             {{ text('confirmar exclusão') }}
                         </template>
                     </mc-confirm-button>
-                    <a :href="registration.singleUrl" class="button button--sm button--primary-outline">{{ text('continuar') }}</a>
+                    <a :href="registration.singleUrl" class="button button--sm button--primary-outline" target="_blank" rel="noopener">{{ text('continuar') }}</a>
                 </div>
             </div>
-            <a v-else class="registro-row" :class="{ 'registro-row--pending': pending(registration) }" :href="registration.singleUrl">
+            <a v-else class="registro-row" :class="{ 'registro-row--pending': pending(registration) }" :href="registration.singleUrl" target="_blank" rel="noopener">
                 <div>
                     <div class="registro-row__title">{{ title(registration) }}</div>
                     <div class="registro-row__meta">{{ meta(registration) }}</div>

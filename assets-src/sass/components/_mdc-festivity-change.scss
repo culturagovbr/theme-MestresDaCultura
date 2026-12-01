@@ -1,0 +1,40 @@
+// Faixa da alteração do festejo já aprovado: acima da ficha na avaliação e, para o dono, no formulário da
+// atualização (plugin MDC).
+.mdc-festivity-change {
+    display: flex;
+    flex-direction: column;
+    gap: size(8);
+    margin-bottom: size(16);
+    padding: size(16) size(24);
+    border-radius: var(--mc-border-radius-sm);
+    background: var(--mc-warning-300);
+    color: var(--mc-gray-700);
+    font-family: var(--mc-font-body);
+
+    &__title {
+        font-size: size(16);
+    }
+
+    &__dates {
+        display: flex;
+        flex-wrap: wrap;
+        gap: size(4) size(24);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__fields {
+        margin: 0;
+    }
+
+    // No formulário da atualização, na largura dos cartões da página.
+    &--owner {
+        max-width: size(1170);
+        margin: size(16) auto;
+
+        @media (max-width: size(1202)) {
+            margin: size(16);
+        }
+    }
+}

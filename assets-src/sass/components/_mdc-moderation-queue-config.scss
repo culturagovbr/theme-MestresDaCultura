@@ -22,3 +22,14 @@
         max-width: size(120);
     }
 }
+
+// O período da atualização do festejo (componente mdc-festivity-update-config): início e fim lado a lado.
+.mdc-festivity-update-config__period {
+    display: flex;
+    flex-wrap: wrap;
+    gap: size(16);
+
+    > * {
+        flex: 1 1 size(240);
+    }
+}

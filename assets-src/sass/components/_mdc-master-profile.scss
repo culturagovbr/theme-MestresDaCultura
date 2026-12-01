@@ -43,6 +43,19 @@
     }
 }
 
+// Com capa, o bloco fica abaixo dela, ao lado do avatar; a capa do core tem 3 por 1 na largura do conteúdo.
+.entity-header:not(.entity-header--no-image):has(.mdc-master-profile--header) {
+    @media (min-width: size(801)) {
+        .entity-header__single--content {
+            min-height: size(190);
+        }
+
+        .mdc-master-profile--header {
+            top: calc(min(100vw, #{size(1170)}) / 3 + #{size(16)});
+        }
+    }
+}
+
 .mdc-master-profile {
     font-family: var(--mc-font-body);
 

@@ -6,7 +6,7 @@
     padding: size(12) size(16);
 
     // No celular, cada nível entra menos, para o texto caber até a Atividade.
-    @media (max-width: 600px) {
+    @media (max-width: size(600)) {
         padding: size(10) size(8) size(10) size(10);
     }
 }

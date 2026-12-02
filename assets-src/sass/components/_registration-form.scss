@@ -212,3 +212,10 @@ $mdc-festivity-section-icons: (
     margin: 0;
     font-size: size(14);
 }
+
+// A data de um campo bloqueado com o fundo e o texto dos demais campos bloqueados.
+.field.disabled .entity-field-datepicker input {
+    background-color: rgba(239, 239, 239, 0.3);
+    color: rgb(84, 84, 84);
+    cursor: not-allowed;
+}

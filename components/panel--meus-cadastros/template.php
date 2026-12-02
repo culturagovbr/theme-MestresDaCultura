@@ -34,7 +34,7 @@ $this->import('
                             {{ text('confirmar exclusão') }}
                         </template>
                     </mc-confirm-button>
-                    <a :href="registration.singleUrl" class="button button--sm button--primary-outline" target="_blank" rel="noopener">{{ text('continuar') }}</a>
+                    <a :href="registration.singleUrl" class="button button--sm button--primary-outline" target="_blank" rel="noopener">{{ text('continuar') }}<span class="sr-only">{{ text('nova aba') }}</span></a>
                 </div>
             </div>
             <a v-else class="registro-row" :class="{ 'registro-row--pending': pending(registration) }" :href="registration.singleUrl" target="_blank" rel="noopener">
@@ -43,6 +43,7 @@ $this->import('
                     <div class="registro-row__meta">{{ meta(registration) }}</div>
                 </div>
                 <mc-status :status-name="statusName(registration)"></mc-status>
+                <span class="sr-only">{{ text('nova aba') }}</span>
             </a>
         </template>
     </mc-card>

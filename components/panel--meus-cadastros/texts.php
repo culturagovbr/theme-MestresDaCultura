@@ -15,4 +15,5 @@ return [
     'rascunho excluído' => i::__('Rascunho excluído'),
     'erro ao excluir' => i::__('Não foi possível excluir o rascunho.'),
     'falha ao carregar' => i::__('Não foi possível carregar os seus cadastros agora. Recarregue a página em instantes.'),
+    'nova aba' => i::__('(abre em nova aba)'),
 ];

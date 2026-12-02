@@ -16,4 +16,10 @@
         opacity: .6;
         pointer-events: none;
     }
+
+    // O período da atualização do cadastro segue editável.
+    .mdc-update-config .entity-field-datepicker {
+        opacity: 1;
+        pointer-events: auto;
+    }
 }

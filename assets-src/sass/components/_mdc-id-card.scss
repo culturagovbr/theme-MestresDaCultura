@@ -1,5 +1,16 @@
-// Carteirinha da mestra (views/mdc/id-card.php, do plugin MDC): frente e verso do tamanho de um cartão, numa folha A4,
-// com os elementos do manual da marca.
+// Carteirinha da mestra (views/mdc/id-card.php, do plugin MDC): frente e verso na proporção da arte, lado a lado numa
+// folha A4. Os dados ficam nas faixas da arte, com posição e letra em proporção ao lado.
+$id-card-width: 100mm;
+$id-card-ink: #45140d;
+
+// Posição de uma faixa da arte de 2000 x 1414 px.
+@mixin id-card-spot($left, $top, $right) {
+    top: calc(#{$top} / 1414 * 100%);
+    left: calc(#{$left} / 2000 * 100%);
+    width: calc(#{$right - $left} / 2000 * 100%);
+    height: calc(58 / 1414 * 100%);
+}
+
 .mdc-id-card {
     display: flow-root;
     padding-bottom: size(48);
@@ -9,20 +20,15 @@
         width: 210mm;
         min-height: 130mm;
         margin: 0 auto;
-        padding: 18mm 19mm;
+        padding: 18mm 5mm;
         background: var(--mc-white);
         color: $navy;
         font-family: var(--mc-font-headings);
-        font-size: 7pt;
-        line-height: 1.3;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
 
         h1,
-        h2,
-        p,
-        dl,
-        dd {
+        p {
             margin: 0;
             font-family: inherit;
         }
@@ -43,8 +49,8 @@
     &__pair {
         position: relative;
         display: grid;
-        grid-template-columns: 85.6mm 85.6mm;
-        width: 171.2mm;
+        grid-template-columns: repeat(2, $id-card-width);
+        width: 2 * $id-card-width;
         outline: 0.25mm dashed var(--mc-gray-700);
 
         &::after {
@@ -59,104 +65,34 @@
 
     &__side {
         position: relative;
-        height: 54mm;
+        container-type: inline-size;
+        aspect-ratio: 2000 / 1414;
         overflow: hidden;
-
-        > :where(:not(.mdc-id-card__art)) {
-            position: relative;
-        }
-
-        &--front {
-            background: $navy;
-            color: $cream-dark;
-
-            > .mdc-id-card__signature {
-                position: absolute;
-                top: 4mm;
-                right: 3.6mm;
-                color: $orange;
-
-                img {
-                    width: 6.6mm;
-                }
-            }
-        }
+        background: #fefdfd;
+        color: $id-card-ink;
 
         &--back {
-            padding: 6mm 6mm 0;
-            background: $cream-dark;
-
-            h2 {
-                width: 50mm;
-                margin-bottom: 2.6mm;
-                color: $red;
-                font-size: 8.6pt;
-                font-weight: 800;
-                line-height: 1.15;
-            }
-
-            dl {
-                display: grid;
-                grid-template-columns: auto 1fr;
-                gap: 1.1mm 3mm;
-                width: 62mm;
-            }
-
-            dt {
-                color: $wine;
-                font-size: 6pt;
-                font-weight: 700;
-            }
-
-            dd {
-                font-size: 6.6pt;
-                overflow-wrap: anywhere;
-            }
-
-            > footer {
-                position: absolute;
-                right: 6mm;
-                bottom: 3mm;
-                left: 6mm;
-                display: flex;
-                align-items: flex-end;
-                justify-content: space-between;
-                padding-top: 1.4mm;
-                border-top: 0.3mm solid $orange;
-            }
-
-            small {
-                font-family: inherit;
-                font-size: 5pt;
-                line-height: 1.3;
-                text-align: right;
-            }
+            color: $navy;
         }
     }
 
     &__art {
         position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
         max-width: none;
-        pointer-events: none;
-
-        &--spiral { top: -15mm; left: -21mm; width: 72mm; }
-        &--pebble { top: 4mm; left: 2.4mm; width: 4mm; }
-        &--star { right: 5mm; bottom: 4.5mm; width: 3.6mm; }
-        &--weave { top: -7mm; right: -13mm; width: 40mm; }
-        &--plant { right: 6.5mm; bottom: 12mm; width: 9.5mm; }
     }
 
     &__portrait {
-        top: 8mm;
-        left: 6mm;
-        width: 30mm;
-        height: 30mm;
+        position: absolute;
+        top: calc(400 / 1414 * 100%);
+        left: calc(138 / 2000 * 100%);
+        width: calc(206 / 2000 * 100%);
+        height: calc(272 / 1414 * 100%);
         overflow: hidden;
-        border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
-
-        .mdc-id-card__side > & {
-            position: absolute;
-        }
+        border-radius: 1.6cqw;
+        background: #fefdfd;
 
         img {
             display: block;
@@ -166,70 +102,45 @@
         }
     }
 
-    &__person {
-        top: 17.5mm;
-        right: 4.5mm;
-        left: 45mm;
+    &__qrcode {
+        position: absolute;
+        top: calc(540 / 1414 * 100%);
+        left: calc(79 / 2000 * 100%);
+        width: calc(328 / 2000 * 100%);
+        aspect-ratio: 1;
 
-        .mdc-id-card__side > & {
-            position: absolute;
-        }
-    }
-
-    &__sheet &__kicker {
-        color: $orange;
-        font-size: 5.1pt;
-        font-weight: 600;
-        letter-spacing: 0.02em;
-        line-height: 1.3;
-        text-wrap: balance;
-    }
-
-    &__sheet &__name {
-        display: -webkit-box;
-        margin: 0.8mm 0 1.6mm;
-        overflow: hidden;
-        font-size: 11.5pt;
-        font-weight: 800;
-        line-height: 1.12;
-        overflow-wrap: anywhere;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 4;
-
-        &--medium { font-size: 9.5pt; }
-        &--small { font-size: 8pt; }
-    }
-
-    &__sheet &__activities,
-    &__sheet &__city {
-        display: -webkit-box;
-        overflow: hidden;
-        font-size: 7pt;
-        font-weight: 600;
-        line-height: 1.35;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-    }
-
-    &__signature {
-        display: flex;
-        align-items: center;
-        gap: 1.4mm;
-        color: $red;
-        font-size: 4.8pt;
-        line-height: 1.18;
-
-        img {
-            width: 5.4mm;
-        }
-
-        strong {
+        svg {
             display: block;
-            font-weight: 700;
+            width: 100%;
+            height: 100%;
         }
     }
 
-    // Na tela estreita, a frente em cima do verso.
+    &__sheet &__value {
+        position: absolute;
+        padding: 0 1.2cqw;
+        overflow: hidden;
+        font-size: 2.4cqw;
+        font-weight: 700;
+        line-height: 2.9cqw;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        &--long { font-size: 2.1cqw; }
+        &--longer { font-size: 1.8cqw; }
+
+        &--name { @include id-card-spot(277, 712, 1590); }
+        &--activities { @include id-card-spot(484, 803, 1797); }
+        &--city { @include id-card-spot(343, 945, 1050); }
+        &--network-id { @include id-card-spot(294, 1042, 1607); }
+        &--full-name { @include id-card-spot(837, 536, 1857); }
+        &--cpf { @include id-card-spot(622, 631, 1264); }
+        &--birth { @include id-card-spot(914, 725, 1264); }
+        &--issued { @include id-card-spot(694, 820, 1179); }
+        &--valid { @include id-card-spot(1450, 820, 1857); }
+    }
+
+    // Na tela estreita, a frente em cima do verso, na largura da tela.
     @media screen and (max-width: size(820)) {
         &__sheet {
             width: auto;
@@ -238,8 +149,8 @@
         }
 
         &__pair {
-            grid-template-columns: 85.6mm;
-            width: 85.6mm;
+            grid-template-columns: minmax(0, $id-card-width);
+            width: min(100%, #{$id-card-width});
             margin: 0 auto;
 
             &::after { display: none; }

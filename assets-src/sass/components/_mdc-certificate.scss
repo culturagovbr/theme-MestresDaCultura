@@ -1,0 +1,147 @@
+// Certificado da mestra ou do mestre (views/seal/mdc-certificate.php, do plugin MDC, que traz o @page): a arte de
+// 2000 x 1414 px numa folha A4 deitada. Os dados ficam nos espaços da arte, em proporção à folha.
+$certificate-ink: #45140d;
+
+// Posição de um espaço da arte, em px da arte.
+@mixin certificate-spot($left, $top, $right, $height) {
+    top: calc(#{$top} / 1414 * 100%);
+    left: calc(#{$left} / 2000 * 100%);
+    width: calc(#{$right - $left} / 2000 * 100%);
+    height: calc(#{$height} / 1414 * 100%);
+}
+
+.mdc-certificate {
+    display: flow-root;
+    padding: 0 size(16) size(48);
+    background: var(--mc-gray-100);
+
+    &__sheet {
+        position: relative;
+        container-type: inline-size;
+        max-width: size(1000);
+        margin: 0 auto;
+        aspect-ratio: 2000 / 1414;
+        overflow: hidden;
+        background: var(--mc-white);
+        color: $certificate-ink;
+        font-family: var(--mc-font-body);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+
+        h1,
+        p {
+            position: absolute;
+            margin: 0;
+            overflow: hidden;
+            font-family: inherit;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+
+    &__art {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+    }
+
+    // Nome, nome completo e ID alinhados à direita, em cima da declaração.
+    &__name,
+    &__full-name,
+    &__network-id {
+        color: $olive;
+        text-align: right;
+        text-transform: uppercase;
+    }
+
+    // A letra do nome diminui com o tamanho dele.
+    &__sheet &__name {
+        @include certificate-spot(600, 388, 1512, 70);
+        font-size: 3.1cqw;
+        font-weight: 800;
+        line-height: 3.5cqw;
+
+        &--long { font-size: 2.6cqw; }
+        &--longer { font-size: 2.1cqw; }
+        &--longest { font-size: 1.7cqw; }
+    }
+
+    &__sheet &__full-name {
+        @include certificate-spot(760, 462, 1512, 46);
+        font-size: 1.6cqw;
+        line-height: 2.3cqw;
+    }
+
+    &__sheet &__network-id {
+        @include certificate-spot(760, 518, 1512, 46);
+        font-size: 1.6cqw;
+        font-weight: 700;
+        line-height: 2.3cqw;
+    }
+
+    // Localização, CPF e emissão em cima das linhas da arte.
+    &__sheet &__value {
+        font-size: 1.6cqw;
+        font-weight: 700;
+        line-height: 2.4cqw;
+
+        &--city { @include certificate-spot(353, 796, 985, 48); }
+        &--cpf { @include certificate-spot(353, 962, 985, 48); }
+        &--issued { @include certificate-spot(1104, 796, 1646, 48); }
+    }
+
+    &__profile {
+        position: absolute;
+        @include certificate-spot(1104, 912, 1244, 140);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.6cqw;
+        background: $rust;
+        color: var(--mc-white);
+        font-size: 1.3cqw;
+        font-weight: 700;
+        line-height: 1.2;
+        text-align: center;
+        text-decoration: none;
+
+        &:focus-visible {
+            outline: 3px solid $navy;
+            outline-offset: 2px;
+        }
+    }
+
+    &__qrcode {
+        position: absolute;
+        top: calc(912 / 1414 * 100%);
+        left: calc(1289 / 2000 * 100%);
+        width: calc(140 / 2000 * 100%);
+        aspect-ratio: 1;
+
+        svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    &__sheet &__help {
+        @include certificate-spot(1447, 912, 1680, 150);
+        font-size: 1.15cqw;
+        font-style: italic;
+        line-height: 1.6cqw;
+        white-space: normal;
+    }
+
+    @media print {
+        padding: 0;
+        background: none;
+
+        &__sheet {
+            width: 297mm;
+            max-width: none;
+        }
+    }
+}

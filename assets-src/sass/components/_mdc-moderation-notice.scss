@@ -151,6 +151,13 @@
         color: var(--mc-gray-700);
         font-size: size(13);
     }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: size(8);
+    }
 }
 
 // Com o aviso na página, esconde o "Editar informações enviadas" da linha do tempo; fica o "Corrigir e reenviar".

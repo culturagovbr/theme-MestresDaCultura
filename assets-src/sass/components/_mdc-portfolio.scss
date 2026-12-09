@@ -131,15 +131,6 @@
             font-size: 30pt;
         }
 
-        .mdc-portfolio__signature {
-            color: $orange;
-            font-size: 9.5pt;
-
-            img {
-                width: 13mm;
-            }
-        }
-
         .mdc-portfolio__portrait {
             position: absolute;
         }
@@ -184,16 +175,24 @@
 
     &__cover-footer {
         display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        margin-top: 24mm;
+        justify-content: flex-end;
+        margin-top: 10mm;
         font-family: var(--mc-font-headings);
         font-size: 9pt;
         line-height: 1.45;
         text-align: right;
+    }
 
-        .mdc-portfolio__signature {
-            text-align: left;
+    // Faixa branca de ponta a ponta no pé da capa.
+    &__signatures {
+        margin: 8mm -20mm -19mm;
+        padding: 0 20mm;
+        background: #fff;
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
         }
     }
 
@@ -429,8 +428,8 @@
 
         &__title { padding-top: size(370); }
         &__portrait { top: size(100); left: calc(50% - #{size(95)}); width: size(190); height: size(190); }
-        &__cover-footer { margin-top: size(32); }
-        &__cover-footer > span:last-child { display: none; }
+        &__cover-footer { display: none; }
+        &__signatures { margin: size(32) size(-20) size(-24); padding: 0 size(20); }
 
         &__art { display: none; }
         &__art--spiral { display: block; top: size(-90); right: size(-120); width: size(560); }
@@ -466,8 +465,7 @@
         }
 
         &__footer { flex-direction: column; align-items: flex-start; gap: size(8); }
-        &__signature,
-        &__sheet--cover &__signature { font-size: size(11); }
+        &__signature { font-size: size(11); }
         &__signature img { width: size(36); }
         &__footer > span:last-child { font-size: size(12); }
     }

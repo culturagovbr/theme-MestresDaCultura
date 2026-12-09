@@ -128,6 +128,25 @@
         color: var(--mc-gray-700);
     }
 
+    // A última alteração reprovada, com os motivos.
+    &__refused {
+        margin-top: size(16);
+        padding: size(16) size(24);
+        border-radius: var(--mc-border-radius-sm);
+        background: var(--mc-warning-300);
+        color: var(--mc-gray-700);
+
+        p,
+        ul {
+            margin: 0;
+        }
+
+        ul {
+            margin-top: size(8);
+            padding-left: size(20);
+        }
+    }
+
     &__note {
         color: var(--mc-gray-700);
         font-size: size(13);

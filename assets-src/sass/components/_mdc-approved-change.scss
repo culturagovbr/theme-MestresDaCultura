@@ -28,6 +28,11 @@
         margin: 0;
     }
 
+    &__reasons {
+        margin: 0;
+        padding-left: size(20);
+    }
+
     // No formulário da atualização, na largura dos cartões da página.
     &--owner {
         max-width: size(1170);

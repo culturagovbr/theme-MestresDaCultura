@@ -150,6 +150,7 @@ class Theme extends \MapasCulturais\Themes\BaseV2\Theme
         Hooks\FixedOpportunityLock::register($plugin);
         Hooks\ProgramForm::register($plugin);
         Hooks\Masters::register($plugin);
+        Hooks\Moderation::register($plugin);
         Hooks\Festivities::register($plugin);
         Hooks\FestivityGallery::register($plugin);
         Hooks\ProgramTexts::register($plugin);

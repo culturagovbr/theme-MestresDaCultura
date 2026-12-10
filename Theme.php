@@ -153,5 +153,6 @@ class Theme extends \MapasCulturais\Themes\BaseV2\Theme
         Hooks\Festivities::register($plugin);
         Hooks\FestivityGallery::register($plugin);
         Hooks\ProgramTexts::register($plugin);
+        Hooks\Approval::register($plugin);
     }
 }

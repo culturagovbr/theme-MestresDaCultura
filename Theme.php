@@ -140,5 +140,6 @@ class Theme extends \MapasCulturais\Themes\BaseV2\Theme
 
         Hooks\Management::register($plugin);
         Hooks\PanelMenu::register($plugin);
+        Hooks\FestivityGallery::register($plugin);
     }
 }

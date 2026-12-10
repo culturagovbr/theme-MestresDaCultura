@@ -147,6 +147,7 @@ class Theme extends \MapasCulturais\Themes\BaseV2\Theme
         Hooks\Management::register($plugin);
         Hooks\PanelMenu::register($plugin);
         Hooks\InsideTheSubsite::register($plugin);
+        Hooks\FixedOpportunityLock::register($plugin);
         Hooks\ProgramForm::register($plugin);
         Hooks\Masters::register($plugin);
         Hooks\Festivities::register($plugin);

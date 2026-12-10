@@ -138,6 +138,7 @@ class Theme extends \MapasCulturais\Themes\BaseV2\Theme
 
         self::$hooked = true;
 
+        Hooks\Management::register($plugin);
         Hooks\PanelMenu::register($plugin);
     }
 }

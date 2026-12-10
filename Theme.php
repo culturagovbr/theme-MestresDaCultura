@@ -11,8 +11,12 @@ class Theme extends \MapasCulturais\Themes\BaseV2\Theme
         return __DIR__;
     }
 
+    private static bool $hooked = false;
+
     function _init()
     {
+        self::hookTheProgram(\MapasCulturais\App::i()->plugins['MDC'] ?? null);
+
         parent::_init();
 
         $app = \MapasCulturais\App::i();
@@ -123,5 +127,17 @@ class Theme extends \MapasCulturais\Themes\BaseV2\Theme
                 return $crumb;
             }, $crumbs));
         });
+    }
+
+    // Liga, uma vez por processo, os ganchos do programa.
+    static function hookTheProgram(?\MDC\Plugin $plugin): void
+    {
+        if (self::$hooked || !$plugin) {
+            return;
+        }
+
+        self::$hooked = true;
+
+        Hooks\PanelMenu::register($plugin);
     }
 }

@@ -128,7 +128,8 @@ final class InsideTheSubsite
         });
     }
 
-    // No subsite dos Mestres, a inscrição de outro edital abre no subsite dele; se for este mesmo, não abre.
+    // No subsite dos Mestres, a inscrição de outro edital abre no subsite dele; se for este mesmo, não abre. Roda antes
+    // dos redirecionamentos do core (suporte e prestação de contas).
     private static function sendForeignRegistrationsHome(Plugin $plugin): void
     {
         $app = App::i();
@@ -154,7 +155,7 @@ final class InsideTheSubsite
             }
 
             $app->redirect(Services\SubsiteRedirect::urlOn($origin, $this));
-        });
+        }, 9);
     }
 
     // No subsite dos Mestres, quem não é admin só vê os selos do programa, e o gestor e o saasSuperAdmin só os do

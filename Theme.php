@@ -141,6 +141,7 @@ class Theme extends \MapasCulturais\Themes\BaseV2\Theme
         Hooks\TreeCuration::register($plugin);
         Hooks\Management::register($plugin);
         Hooks\PanelMenu::register($plugin);
+        Hooks\InsideTheSubsite::register($plugin);
         Hooks\FestivityGallery::register($plugin);
         Hooks\ProgramTexts::register($plugin);
     }

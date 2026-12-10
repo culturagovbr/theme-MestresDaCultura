@@ -13,10 +13,15 @@ class Theme extends \MapasCulturais\Themes\BaseV2\Theme
 
     private static bool $hooked = false;
 
+    function register()
+    {
+        parent::register();
+
+        self::hookTheProgram(\MapasCulturais\App::i()->plugins['MDC'] ?? null);
+    }
+
     function _init()
     {
-        self::hookTheProgram(\MapasCulturais\App::i()->plugins['MDC'] ?? null);
-
         parent::_init();
 
         $app = \MapasCulturais\App::i();

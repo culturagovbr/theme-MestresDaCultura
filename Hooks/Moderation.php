@@ -659,7 +659,6 @@ final class Moderation
                         $moderation['updatedAt'] = Services\ApprovedVersion::updatedAtOf([$registration->id])[$registration->id] ?? null;
 
                         if (!$festivity && (new Services\MasterPortfolio)->canBeGeneratedBy($app->user, $registration)) {
-                            $moderation['cardUrl'] = $app->createUrl('mdc', 'idCard', [$registration->id]);
                             $moderation['portfolioUrl'] = $app->createUrl('mdc', 'portfolio', [$registration->id]);
                         }
 

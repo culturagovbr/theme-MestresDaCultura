@@ -1,8 +1,9 @@
 // Certificado da mestra ou do mestre e do festejo (views/seal/mdc-certificate.php, do plugin MDC, que traz o @page):
 // a arte de 2000 x 1414 px numa folha A4 deitada. Os dados ficam nos espaços da arte, em proporção à folha.
 $certificate-ink: #45140d;
+$certificate-red: #df3d2d;
+$festivity-red: #d44132;
 $festivity-gold: #ffaa00;
-$festivity-olive: #a0a01a;
 
 // Posição de um espaço da arte, em px da arte.
 @mixin certificate-spot($left, $top, $right, $height) {
@@ -10,6 +11,24 @@ $festivity-olive: #a0a01a;
     left: calc(#{$left} / 2000 * 100%);
     width: calc(#{$right - $left} / 2000 * 100%);
     height: calc(#{$height} / 1414 * 100%);
+}
+
+// Texto em até $lines linhas, com reticências na última.
+@mixin certificate-lines($lines) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: $lines;
+    line-clamp: $lines;
+    white-space: normal;
+}
+
+// Espaço que cresce para cima a partir da base $bottom, em px da arte.
+@mixin certificate-rising($left, $bottom, $right, $lines) {
+    @include certificate-lines($lines);
+    top: auto;
+    bottom: calc(#{1414 - $bottom} / 1414 * 100%);
+    left: calc(#{$left} / 2000 * 100%);
+    width: calc(#{$right - $left} / 2000 * 100%);
 }
 
 .mdc-certificate {
@@ -49,38 +68,53 @@ $festivity-olive: #a0a01a;
         max-width: none;
     }
 
-    // Nome, nome completo e ID alinhados à direita, em cima da declaração.
+    // Nome à esquerda; embaixo, o nome completo à esquerda e o ID à direita.
     &__name,
     &__full-name,
     &__network-id {
-        color: $olive;
-        text-align: right;
+        color: $certificate-red;
         text-transform: uppercase;
     }
 
-    // A letra do nome diminui com o tamanho dele.
+    // A letra do nome diminui com o tamanho dele; nos maiores, o nome sobe em mais linhas.
     &__sheet &__name {
-        @include certificate-spot(600, 388, 1512, 70);
-        font-size: 3.1cqw;
+        @include certificate-rising(219, 514, 1747, 1);
+        font-size: 2.6cqw;
         font-weight: 800;
-        line-height: 3.5cqw;
+        line-height: 1.4;
 
-        &--long { font-size: 2.6cqw; }
-        &--longer { font-size: 2.1cqw; }
-        &--longest { font-size: 1.7cqw; }
+        &--long { font-size: 2.2cqw; }
+        &--longer { font-size: 1.9cqw; }
+        &--longest { -webkit-line-clamp: 3; line-clamp: 3; font-size: 1.4cqw; }
+        &--max { -webkit-line-clamp: 4; line-clamp: 4; font-size: 1.05cqw; }
     }
 
     &__sheet &__full-name {
-        @include certificate-spot(760, 462, 1512, 46);
-        font-size: 1.6cqw;
-        line-height: 2.3cqw;
+        @include certificate-spot(219, 516, 1430, 48);
+        font-size: 1.65cqw;
+        line-height: 1.4;
+
+        &--long { font-size: 1.35cqw; }
+
+        &--longer {
+            @include certificate-lines(2);
+            height: auto;
+            font-size: 1.1cqw;
+        }
+
+        &--max {
+            @include certificate-lines(3);
+            height: auto;
+            font-size: 0.9cqw;
+        }
     }
 
     &__sheet &__network-id {
-        @include certificate-spot(760, 518, 1512, 46);
-        font-size: 1.6cqw;
+        @include certificate-spot(1440, 516, 1747, 48);
+        font-size: 1.65cqw;
         font-weight: 700;
-        line-height: 2.3cqw;
+        line-height: 1.4;
+        text-align: right;
     }
 
     // Localização e emissão em cima das linhas da arte.
@@ -89,13 +123,13 @@ $festivity-olive: #a0a01a;
         font-weight: 700;
         line-height: 2.4cqw;
 
-        &--city { @include certificate-spot(353, 796, 985, 48); }
-        &--issued { @include certificate-spot(1104, 796, 1646, 48); }
+        &--city { @include certificate-spot(219, 800, 1069, 48); }
+        &--issued { @include certificate-spot(1203, 800, 1745, 48); }
     }
 
     &__profile {
         position: absolute;
-        @include certificate-spot(1104, 912, 1244, 140);
+        @include certificate-spot(727, 919, 867, 137);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -116,8 +150,8 @@ $festivity-olive: #a0a01a;
 
     &__qrcode {
         position: absolute;
-        top: calc(912 / 1414 * 100%);
-        left: calc(1289 / 2000 * 100%);
+        top: calc(919 / 1414 * 100%);
+        left: calc(892 / 2000 * 100%);
         width: calc(140 / 2000 * 100%);
         aspect-ratio: 1;
 
@@ -129,50 +163,27 @@ $festivity-olive: #a0a01a;
     }
 
     &__sheet &__help {
-        @include certificate-spot(1447, 912, 1680, 150);
+        @include certificate-spot(1058, 924, 1290, 132);
         font-size: 1.15cqw;
         font-style: italic;
         line-height: 1.6cqw;
         white-space: normal;
     }
 
-    // Festejo: nome centralizado em até duas linhas e os dados nos espaços da arte dos festejos.
+    // Festejo: nome à direita, com o ID embaixo.
     &--festivity &__sheet &__name {
-        @include certificate-spot(560, 314, 1440, 170);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: $festivity-gold;
-        font-size: 3.3cqw;
-        line-height: 3.6cqw;
-        text-align: center;
-        text-overflow: clip;
-        white-space: normal;
-
-        &--long { font-size: 2.6cqw; line-height: 2.8cqw; }
-        &--longer { font-size: 2.1cqw; line-height: 2.3cqw; }
-        &--longest { font-size: 1.7cqw; line-height: 2cqw; }
+        bottom: calc(#{1414 - 493} / 1414 * 100%);
+        width: calc(#{1767 - 219} / 2000 * 100%);
+        color: $festivity-red;
+        font-weight: 700;
+        text-align: right;
     }
 
     &--festivity &__sheet &__network-id {
-        @include certificate-spot(1000, 478, 1717, 46);
-        color: $festivity-olive;
-        font-size: 1.9cqw;
+        @include certificate-spot(1000, 495, 1767, 52);
+        color: $festivity-gold;
+        font-size: 1.85cqw;
     }
-
-    &--festivity &__sheet &__value {
-        &--city { @include certificate-spot(353, 806, 977, 48); }
-        &--issued { @include certificate-spot(1104, 806, 1638, 48); }
-    }
-
-    &--festivity &__profile { @include certificate-spot(1096, 931, 1236, 136); }
-
-    &--festivity &__qrcode {
-        top: calc(931 / 1414 * 100%);
-        left: calc(1281 / 2000 * 100%);
-    }
-
-    &--festivity &__sheet &__help { @include certificate-spot(1440, 931, 1680, 140); }
 
     @media print {
         padding: 0;

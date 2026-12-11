@@ -30,12 +30,11 @@
     &__brand {
         align-items: center;
         display: flex;
-        flex: 1 0 100%;
         gap: size(10);
         text-decoration: none;
 
         img {
-            height: size(52);
+            height: size(44);
         }
     }
 
@@ -44,7 +43,7 @@
         display: flex;
         flex-direction: column;
         font-family: var(--mc-font-headings);
-        font-size: size(15);
+        font-size: size(13);
         line-height: 1.15;
 
         strong {
@@ -65,6 +64,38 @@
     &__institution {
         color: $cream-dark;
         font-size: size(12);
+    }
+
+    // A marca da Política e a régua do governo numa linha, centralizadas, na altura dos logos da régua.
+    &__signatures {
+        align-items: center;
+        border-top: 1px solid rgba($cream-dark, 0.25);
+        display: flex;
+        flex-wrap: wrap;
+        gap: size(24);
+        justify-content: center;
+        margin: 0 auto;
+        max-width: size(1170);
+        padding: size(8) 0;
+        width: 100%;
+
+        &-bar {
+            display: block;
+            height: size(128);
+            max-width: 100%;
+        }
+
+        @include mobile {
+            flex-direction: column;
+            gap: 0;
+            padding: size(24) size(16) size(8);
+
+            .main-footer__signatures-bar {
+                height: auto;
+                max-width: size(360);
+                width: 100%;
+            }
+        }
     }
 
     &__reg {

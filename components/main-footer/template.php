@@ -10,19 +10,12 @@ $this->import('mc-icon');
 
 $termos = $app->config['module.LGPD'] ?? [];
 $brand = $app->view->asset('img/logo-footer.svg', false);
+$signatures = $app->view->asset('img/barra-assinaturas-escura.png', false);
 ?>
 <?php $this->applyTemplateHook("main-footer", "before")?>
 <div v-if="globalState.visibleFooter" class="main-footer">
     <?php $this->applyTemplateHook("main-footer", "begin")?>
     <div class="main-footer__top">
-        <a class="main-footer__brand" href="<?= $app->createUrl('site', 'index') ?>">
-            <img src="<?= $brand ?>" alt="">
-            <span class="main-footer__brand-text">
-                <span><?= htmlspecialchars($app->config['logo.title']) ?></span>
-                <strong><?= nl2br(htmlspecialchars($app->config['logo.subtitle']), false) ?></strong>
-            </span>
-        </a>
-
         <?php $this->applyTemplateHook("main-footer-links", "before")?>
         <ul class="main-footer__links">
             <?php $this->applyTemplateHook("main-footer-links", "begin")?>
@@ -37,6 +30,17 @@ $brand = $app->view->asset('img/logo-footer.svg', false);
         <div class="main-footer__institution">
             <?= $this->text('institution', i::__('Ministério da Cultura · Secretaria de Cidadania e da Diversidade Cultural')) ?>
         </div>
+    </div>
+
+    <div class="main-footer__signatures">
+        <a class="main-footer__brand" href="<?= $app->createUrl('site', 'index') ?>">
+            <img src="<?= $brand ?>" alt="">
+            <span class="main-footer__brand-text">
+                <span><?= htmlspecialchars($app->config['logo.title']) ?></span>
+                <strong><?= nl2br(htmlspecialchars($app->config['logo.subtitle']), false) ?></strong>
+            </span>
+        </a>
+        <img class="main-footer__signatures-bar" src="<?= $signatures ?>" alt="<?= htmlspecialchars(i::__('Sistema Nacional de Cultura, Ministério da Cultura e Governo do Brasil'), ENT_QUOTES) ?>">
     </div>
 
     <?php $this->applyTemplateHook("main-footer-reg", "before")?>

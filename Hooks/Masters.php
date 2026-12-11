@@ -10,14 +10,13 @@ use MapasCulturais\Entities\Agent;
 use MapasCulturais\i;
 
 /**
- * Mestras e mestres: perfil (campos dispensados, comunidades tradicionais, nome do próprio perfil), busca, vitrine
+ * Mestras e mestres: perfil (campos dispensados, nome do próprio perfil), busca, vitrine
  * da home e página pública do mestre aprovado.
  */
 final class Masters
 {
     static function register(Plugin $plugin): void
     {
-        self::addTraditionalCommunities($plugin);
         self::nameTheOwnProfile($plugin);
         self::feedTheHomeShowcase($plugin);
         self::openTheMastersSearch($plugin);
@@ -80,35 +79,6 @@ final class Masters
                 unset($data[$key]);
             }
         });
-    }
-
-    // No subsite dos Mestres, as definições de `comunidadesTradicional` do agente ganham as comunidades do programa,
-    // depois de todos os registros.
-    private static function addTraditionalCommunities(Plugin $plugin): void
-    {
-        App::i()->hook('app.register:after', fn () => self::addTheProgramCommunities());
-    }
-
-    static function addTheProgramCommunities(): void
-    {
-        if (!Plugin::isTheme()) {
-            return;
-        }
-
-        $app = App::i();
-        $definitions = [];
-
-        foreach ([null, ...$app->getRegisteredEntityTypes(Agent::class)] as $type) {
-            $definition = $app->getRegisteredMetadataByMetakey('comunidadesTradicional', Agent::class, $type?->id);
-
-            if ($definition) {
-                $definitions[spl_object_id($definition)] = $definition;
-            }
-        }
-
-        foreach ($definitions as $definition) {
-            $definition->options = Plugin::withTraditionalCommunities($definition->options);
-        }
     }
 
     // Para quem segue o vocabulário do programa, o próprio agente é "perfil" no caminho, no botão e na edição; o perfil

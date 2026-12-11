@@ -1,6 +1,8 @@
-// Certificado da mestra ou do mestre (views/seal/mdc-certificate.php, do plugin MDC, que traz o @page): a arte de
-// 2000 x 1414 px numa folha A4 deitada. Os dados ficam nos espaços da arte, em proporção à folha.
+// Certificado da mestra ou do mestre e do festejo (views/seal/mdc-certificate.php, do plugin MDC, que traz o @page):
+// a arte de 2000 x 1414 px numa folha A4 deitada. Os dados ficam nos espaços da arte, em proporção à folha.
 $certificate-ink: #45140d;
+$festivity-gold: #ffaa00;
+$festivity-olive: #a0a01a;
 
 // Posição de um espaço da arte, em px da arte.
 @mixin certificate-spot($left, $top, $right, $height) {
@@ -133,6 +135,44 @@ $certificate-ink: #45140d;
         line-height: 1.6cqw;
         white-space: normal;
     }
+
+    // Festejo: nome centralizado em até duas linhas e os dados nos espaços da arte dos festejos.
+    &--festivity &__sheet &__name {
+        @include certificate-spot(560, 314, 1440, 170);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: $festivity-gold;
+        font-size: 3.3cqw;
+        line-height: 3.6cqw;
+        text-align: center;
+        text-overflow: clip;
+        white-space: normal;
+
+        &--long { font-size: 2.6cqw; line-height: 2.8cqw; }
+        &--longer { font-size: 2.1cqw; line-height: 2.3cqw; }
+        &--longest { font-size: 1.7cqw; line-height: 2cqw; }
+    }
+
+    &--festivity &__sheet &__network-id {
+        @include certificate-spot(1000, 478, 1717, 46);
+        color: $festivity-olive;
+        font-size: 1.9cqw;
+    }
+
+    &--festivity &__sheet &__value {
+        &--city { @include certificate-spot(353, 806, 977, 48); }
+        &--issued { @include certificate-spot(1104, 806, 1638, 48); }
+    }
+
+    &--festivity &__profile { @include certificate-spot(1096, 931, 1236, 136); }
+
+    &--festivity &__qrcode {
+        top: calc(931 / 1414 * 100%);
+        left: calc(1281 / 2000 * 100%);
+    }
+
+    &--festivity &__sheet &__help { @include certificate-spot(1440, 931, 1680, 140); }
 
     @media print {
         padding: 0;

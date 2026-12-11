@@ -186,15 +186,22 @@ final class Approval
             }
         });
 
-        // Certificado do selo do programa na arte da Rede, com os dados da mestra ou do mestre (views/seal do plugin).
+        // Certificado do selo do programa na arte da Rede e do selo dos festejos na arte deles (views/seal do plugin).
         $app->hook('controller(seal).render(sealrelation)', function (&$template, &$data) use ($plugin) {
             $relation = $data['relation'] ?? null;
+            $owner = $relation?->owner;
 
-            if (!Plugin::isTheme() || !$relation?->owner instanceof \MapasCulturais\Entities\Agent || !$plugin->programSeal()->isTheProgramSeal($relation->seal)) {
+            if (!Plugin::isTheme() || !$relation) {
                 return;
             }
 
-            if ($certificate = (new Services\MasterPortfolio)->certificateOf($relation->owner)) {
+            $certificate = match (true) {
+                $owner instanceof \MapasCulturais\Entities\Agent && $plugin->programSeal()->isTheProgramSeal($relation->seal) => (new Services\MasterPortfolio)->certificateOf($owner),
+                $owner instanceof Event && $plugin->festivitySeal()->isTheFestivitySeal($relation->seal) => (new Services\FestivityProfile($plugin->festivitySeal(), $plugin->programSeal()))->certificateOf($owner),
+                default => null,
+            };
+
+            if ($certificate) {
                 $template = 'mdc-certificate';
                 $data['certificate'] = $certificate;
             }

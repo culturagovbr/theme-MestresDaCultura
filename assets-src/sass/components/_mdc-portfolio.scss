@@ -1,5 +1,14 @@
 // Portfólio da mestra (views/mdc/portfolio.php, do plugin MDC): folhas A4 com os elementos do manual da marca. A folha
 // cresce com o conteúdo e, na tela estreita, vira uma coluna.
+
+// Corta o texto em `$lines` linhas, com reticências.
+@mixin mdc-portfolio-lines($lines) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: $lines;
+    overflow: hidden;
+}
+
 .mdc-portfolio {
     display: flow-root;
     padding-bottom: size(48);
@@ -68,52 +77,64 @@
         &--star { right: 22mm; bottom: 66mm; width: 10mm; }
         &--weave { top: -10mm; right: -34mm; width: 112mm; }
         &--blob { top: -52mm; left: -52mm; width: 208mm; }
-        &--circles { right: -14mm; bottom: 33mm; width: 56mm; }
+        &--circles { right: -14mm; bottom: 46mm; width: 56mm; }
         &--star-rust { top: 122mm; right: 30mm; width: 9mm; }
         &--pebble-ochre { top: 144mm; left: 146mm; width: 10mm; }
-        &--leaf { right: -12mm; bottom: 30mm; width: 86mm; }
+        &--leaf { right: -12mm; bottom: 46mm; width: 86mm; }
         &--pebble-path { top: 22mm; right: 26mm; width: 14mm; }
-        &--plant { right: 33mm; bottom: 28mm; width: 17mm; }
-        &--plant-olive { right: 4mm; bottom: 28mm; width: 28mm; }
+        &--plant { right: 33mm; bottom: 44mm; width: 17mm; }
+        &--plant-olive { right: 4mm; bottom: 44mm; width: 28mm; }
     }
 
-    &__signature {
-        display: flex;
-        align-items: center;
-        gap: 2.5mm;
-        color: $red;
-        font-family: var(--mc-font-headings);
-        font-size: 7.5pt;
-        line-height: 1.2;
-
-        img {
-            width: 9.5mm;
-        }
-
-        strong {
-            display: block;
-            font-weight: 700;
-        }
-    }
-
+    // Régua de logos no pé da folha; o branco da imagem toma a cor da folha.
     &__footer {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 6mm;
         margin-top: auto;
         padding-top: 4mm;
         border-top: 0.5mm solid $orange;
-        font-size: 8.5pt;
-        line-height: 1.5;
-        overflow-wrap: anywhere;
         break-inside: avoid;
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            mix-blend-mode: multiply;
+        }
+    }
+
+    // Perfil completo: o QR code do perfil no pé da folha "Quem é".
+    &__profile {
+        margin: auto 0 4mm;
+        font-family: var(--mc-font-headings);
+        font-weight: 600;
+        break-inside: avoid;
+
+        .mdc-portfolio__sheet & p {
+            margin-bottom: 2mm;
+            font-size: 10pt;
+        }
+
+        + .mdc-portfolio__footer {
+            margin-top: 0;
+        }
+    }
+
+    &__qrcode {
+        width: 26mm;
+        aspect-ratio: 1;
+
+        svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
     }
 
     // Capa
+    // A capa tem a altura da página.
     &__sheet--cover {
+        height: 297mm;
         justify-content: flex-end;
-        padding-bottom: 19mm;
+        padding-bottom: 0;
         background: $navy;
         color: $cream-dark;
 
@@ -129,6 +150,14 @@
 
         .mdc-portfolio__long-name {
             font-size: 30pt;
+        }
+
+        .mdc-portfolio__longer-name {
+            font-size: 24pt;
+        }
+
+        h1 {
+            @include mdc-portfolio-lines(3);
         }
 
         .mdc-portfolio__portrait {
@@ -152,7 +181,7 @@
     }
 
     &__title {
-        padding-top: 150mm;
+        padding-top: 136mm;
     }
 
     &__kicker {
@@ -164,6 +193,10 @@
 
     &__subtitle {
         max-width: 150mm;
+
+        span {
+            display: block;
+        }
         font-family: var(--mc-font-headings);
         font-weight: 600;
         line-height: 1.4;
@@ -173,26 +206,54 @@
         }
     }
 
-    &__cover-footer {
-        display: flex;
-        justify-content: flex-end;
-        margin-top: 10mm;
-        font-family: var(--mc-font-headings);
-        font-size: 9pt;
-        line-height: 1.45;
-        text-align: right;
+    &__activities {
+        .mdc-portfolio__subtitle & {
+            @include mdc-portfolio-lines(2);
+        }
     }
 
-    // Faixa branca de ponta a ponta no pé da capa.
-    &__signatures {
-        margin: 8mm -20mm -19mm;
-        padding: 0 20mm;
-        background: #fff;
+    &__since {
+        .mdc-portfolio__sheet & {
+            margin: 8mm 0;
+            font-family: var(--mc-font-headings);
+            font-size: 9pt;
+            line-height: 1.45;
+        }
+    }
+
+    // Régua da capa escura: o símbolo e o nome da Política, e os demais logos em versão para fundo escuro.
+    &__footer--dark {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 5mm 0 9mm;
+        border-top: 0;
 
         img {
+            mix-blend-mode: normal;
+        }
+
+        > img {
+            width: 116mm;
+        }
+    }
+
+    &__brand {
+        display: flex;
+        align-items: center;
+        gap: 2.5mm;
+        color: $orange;
+        font-family: var(--mc-font-headings);
+        font-size: 7.5pt;
+        line-height: 1.2;
+
+        img {
+            width: 9.5mm;
+        }
+
+        strong {
             display: block;
-            width: 100%;
-            height: auto;
+            font-weight: 700;
         }
     }
 
@@ -233,11 +294,21 @@
         }
     }
 
+    // A biografia que continua em outra folha.
+    &__story.mdc-portfolio__continued {
+        margin-bottom: 10mm;
+
+        p {
+            max-width: 156mm;
+            margin-bottom: 3mm;
+        }
+    }
+
     &__facts {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 12mm;
-        margin-bottom: 14mm;
+        margin-bottom: 6mm;
 
         > div {
             break-inside: avoid;
@@ -315,6 +386,8 @@
             }
 
             &:last-child::after { display: none; }
+            // O bloco que continua de outra folha segue sem marcador.
+            &.mdc-portfolio__continued::before { display: none; }
             &:nth-child(2n)::before { background: $moss; }
             &:nth-child(3n)::before { background: $wine; }
         }
@@ -363,6 +436,8 @@
         }
 
         figcaption {
+            @include mdc-portfolio-lines(2);
+
             margin-top: 1.5mm;
             font-size: 9pt;
             line-height: 1.35;
@@ -392,7 +467,8 @@
         }
 
         strong {
-            display: block;
+            @include mdc-portfolio-lines(2);
+
             font-family: var(--mc-font-headings);
             font-weight: 600;
         }
@@ -407,67 +483,84 @@
             text-decoration: none;
             overflow-wrap: anywhere;
         }
+
+        // O endereço e a conta numa linha só; o link segue inteiro.
+        a,
+        span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
     }
 
-    @media screen and (max-width: size(820)) {
-        &__sheet {
-            width: auto;
-            min-height: 0;
-            margin: 0;
-            padding: size(32) size(20) size(24);
+    // Na tela, as folhas viram coluna quando a área delas é estreita.
+    &__sheets {
+        container-type: inline-size;
+    }
 
-            h2 { font-size: size(26); }
+    @media screen {
+        // Folhas na largura A4 para a impressão a partir da tela estreita.
+        &__sheets--a4 {
+            width: 230mm;
         }
 
-        &__sheet--cover {
-            min-height: size(680);
+        @container (max-width: #{size(820)}) {
+            &__sheet {
+                width: auto;
+                min-height: 0;
+                margin: 0;
+                padding: size(32) size(20) size(24);
 
-            h1,
-            .mdc-portfolio__long-name { font-size: size(32); }
+                h2 { font-size: size(26); }
+            }
+
+            &__sheet--cover {
+                height: auto;
+                min-height: size(680);
+
+                h1,
+                .mdc-portfolio__long-name { font-size: size(32); }
+            }
+
+            &__title { padding-top: size(370); }
+            &__portrait { top: size(100); left: calc(50% - #{size(95)}); width: size(190); height: size(190); }
+            &__since { display: none; }
+            &__footer--dark { flex-wrap: wrap; gap: size(12); padding: size(24) 0 0; }
+            &__footer--dark > img { width: 100%; }
+
+            &__art { display: none; }
+            &__art--spiral { display: block; top: size(-90); right: size(-120); width: size(560); }
+            &__art--pebble { display: block; top: size(60); left: size(24); width: size(30); }
+
+            &__sheet--short .mdc-portfolio__story,
+            &__sheet--long .mdc-portfolio__story {
+                width: auto;
+                min-height: 0;
+                margin: size(-32) size(-20) size(32);
+                padding: size(40) size(20) size(48);
+                border-radius: 0 0 50% 50% / 0 0 size(44) size(44);
+                background: $navy;
+                color: $cream;
+
+                h2 { margin-bottom: size(20); }
+                p { max-width: none; font-size: size(16); }
+            }
+
+            &__facts,
+            &__photos,
+            &__columns { grid-template-columns: 1fr; }
+
+            &__facts,
+            &__columns { gap: size(24); margin-bottom: size(28); }
+
+            &__photos {
+                gap: size(12);
+
+                img,
+                figure:first-child:nth-last-child(odd) img,
+                figure:last-child img { aspect-ratio: 4 / 3; border-radius: size(8); }
+            }
         }
-
-        &__title { padding-top: size(370); }
-        &__portrait { top: size(100); left: calc(50% - #{size(95)}); width: size(190); height: size(190); }
-        &__cover-footer { display: none; }
-        &__signatures { margin: size(32) size(-20) size(-24); padding: 0 size(20); }
-
-        &__art { display: none; }
-        &__art--spiral { display: block; top: size(-90); right: size(-120); width: size(560); }
-        &__art--pebble { display: block; top: size(60); left: size(24); width: size(30); }
-
-        &__sheet--short .mdc-portfolio__story,
-        &__sheet--long .mdc-portfolio__story {
-            width: auto;
-            min-height: 0;
-            margin: size(-32) size(-20) size(32);
-            padding: size(40) size(20) size(48);
-            border-radius: 0 0 50% 50% / 0 0 size(44) size(44);
-            background: $navy;
-            color: $cream;
-
-            h2 { margin-bottom: size(20); }
-            p { max-width: none; font-size: size(16); }
-        }
-
-        &__facts,
-        &__photos,
-        &__columns { grid-template-columns: 1fr; }
-
-        &__facts,
-        &__columns { gap: size(24); margin-bottom: size(28); }
-
-        &__photos {
-            gap: size(12);
-
-            img,
-            figure:first-child:nth-last-child(odd) img,
-            figure:last-child img { aspect-ratio: 4 / 3; border-radius: size(8); }
-        }
-
-        &__footer { flex-direction: column; align-items: flex-start; gap: size(8); }
-        &__signature { font-size: size(11); }
-        &__signature img { width: size(36); }
-        &__footer > span:last-child { font-size: size(12); }
     }
 
     // Na impressão, só as folhas, sem margem da página; a regra do certificado esconde o resto da página.
@@ -476,6 +569,10 @@
         padding: 0;
         background: none;
         page: portfolio;
+
+        &__sheet--cover {
+            height: 296.8mm;
+        }
 
         &__sheet {
             min-height: 296.8mm;
@@ -495,6 +592,8 @@
     html:has(.mdc-portfolio),
     body:has(.mdc-portfolio) {
         background: $cream-dark;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
     }
 
     body:has(.mdc-portfolio) .mdc-portfolio .mdc-certificate-actions {

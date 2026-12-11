@@ -81,14 +81,13 @@ $certificate-ink: #45140d;
         line-height: 2.3cqw;
     }
 
-    // Localização, CPF e emissão em cima das linhas da arte.
+    // Localização e emissão em cima das linhas da arte.
     &__sheet &__value {
         font-size: 1.6cqw;
         font-weight: 700;
         line-height: 2.4cqw;
 
         &--city { @include certificate-spot(353, 796, 985, 48); }
-        &--cpf { @include certificate-spot(353, 962, 985, 48); }
         &--issued { @include certificate-spot(1104, 796, 1646, 48); }
     }
 

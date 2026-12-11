@@ -75,11 +75,10 @@
         &--pebble { top: 34mm; left: 20mm; width: 13mm; }
         &--star-blue { top: 56mm; left: 38mm; width: 8mm; }
         &--star { right: 22mm; bottom: 66mm; width: 10mm; }
-        &--weave { top: -10mm; right: -34mm; width: 112mm; }
-        &--blob { top: -52mm; left: -52mm; width: 208mm; }
-        &--circles { right: -14mm; bottom: 46mm; width: 56mm; }
-        &--star-rust { top: 122mm; right: 30mm; width: 9mm; }
-        &--pebble-ochre { top: 144mm; left: 146mm; width: 10mm; }
+        &--swirl { z-index: 1; top: -14mm; right: -14mm; width: 58mm; }
+        &--star-light { z-index: 1; top: 14mm; right: 54mm; width: 11mm; }
+        &--star-sky { z-index: 1; top: 38mm; right: 9mm; width: 7mm; }
+        &--circles { right: -22mm; bottom: 52mm; width: 62mm; }
         &--leaf { right: -12mm; bottom: 46mm; width: 86mm; }
         &--pebble-path { top: 22mm; right: 26mm; width: 14mm; }
         &--plant { right: 33mm; bottom: 44mm; width: 17mm; }
@@ -257,40 +256,24 @@
         }
     }
 
-    // Quem é: a biografia curta no bloco azul; a longa, na largura da folha.
-    &__sheet--short .mdc-portfolio__story {
-        width: 104mm;
-        min-height: 138mm;
-        padding-top: 10mm;
+    // Quem é: a biografia na faixa azul do topo, que cresce com o texto.
+    &__sheet--story > .mdc-portfolio__story {
+        min-height: 64mm;
+        margin: -20mm -20mm 10mm;
+        padding: 18mm 50mm 12mm 20mm;
+        border-radius: 0 0 46mm 0;
+        background: $navy;
         color: $cream;
 
         h2 {
+            margin-bottom: 6mm;
             color: $cream-dark;
         }
 
         p {
-            font-family: var(--mc-font-headings);
-            font-size: 14pt;
+            margin-bottom: 3mm;
+            font-size: 12.5pt;
             line-height: 1.5;
-        }
-    }
-
-    &__sheet--long {
-        .mdc-portfolio__art--blob { top: -72mm; left: -30mm; width: 120mm; }
-        .mdc-portfolio__art--weave { top: -16mm; right: -26mm; width: 74mm; }
-
-        .mdc-portfolio__story {
-            margin: -6mm 0 10mm;
-
-            h2 {
-                margin-bottom: 28mm;
-                color: $cream-dark;
-            }
-
-            p {
-                max-width: 156mm;
-                margin-bottom: 3mm;
-            }
         }
     }
 
@@ -532,8 +515,7 @@
             &__art--spiral { display: block; top: size(-90); right: size(-120); width: size(560); }
             &__art--pebble { display: block; top: size(60); left: size(24); width: size(30); }
 
-            &__sheet--short .mdc-portfolio__story,
-            &__sheet--long .mdc-portfolio__story {
+            &__sheet--story > .mdc-portfolio__story {
                 width: auto;
                 min-height: 0;
                 margin: size(-32) size(-20) size(32);

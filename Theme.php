@@ -17,7 +17,13 @@ class Theme extends \MapasCulturais\Themes\BaseV2\Theme
     {
         parent::register();
 
-        self::hookTheProgram(\MapasCulturais\App::i()->plugins['MDC'] ?? null);
+        $app = \MapasCulturais\App::i();
+        $plugin = $app->plugins['MDC'] ?? null;
+
+        self::hookTheProgram($plugin);
+
+        // No job dos Mestres, o registro do programa liga com o subsite do job já aberto.
+        $app->hook('app.executeJob:before', fn () => $plugin?->register());
     }
 
     function _init()

@@ -144,6 +144,7 @@ class Theme extends \MapasCulturais\Themes\BaseV2\Theme
         self::$hooked = true;
 
         Hooks\TreeCuration::register($plugin);
+        Hooks\RegistrationForm::register($plugin);
         Hooks\Management::register($plugin);
         Hooks\PanelMenu::register($plugin);
         Hooks\InsideTheSubsite::register($plugin);

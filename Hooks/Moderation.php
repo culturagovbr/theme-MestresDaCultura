@@ -503,7 +503,7 @@ final class Moderation
             }, ARRAY_FILTER_USE_KEY);
         };
 
-        // Roda depois das validações de campo no envio de MDC\Hooks\RegistrationForm.
+        // Roda depois das validações de campo no envio de Hooks\RegistrationForm.
         App::i()->hook('entity(Registration).<<validationErrors|sendValidationErrors>>', $onlyReopened, 100);
     }
 

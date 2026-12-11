@@ -1,8 +1,47 @@
 .tema-banner {
     background: $cream-dark;
     color: $navy;
+    overflow: hidden;
     padding: size(48) size(24);
+    position: relative;
     text-align: center;
+
+    > :not(.tema-banner__art) {
+        position: relative;
+        z-index: 1;
+    }
+
+    // Artes do portfólio nas laterais, cortadas na borda da faixa.
+    &__art {
+        pointer-events: none;
+        position: absolute;
+        user-select: none;
+
+        &--circles { left: size(-50); top: size(-60); width: size(190); }
+        &--palm { bottom: size(-30); left: 0; transform: scaleX(-1); width: size(200); }
+        &--star { left: size(210); top: size(150); width: size(38); }
+        &--spiral { right: size(-30); top: size(-40); width: size(170); }
+        &--leaf { bottom: size(-10); right: size(60); width: size(190); }
+        &--star-blue { right: size(230); top: size(190); width: size(34); }
+        &--pebble { bottom: size(-60); right: size(-50); width: size(120); }
+
+        @media (max-width: size(1200)) {
+            &--star, &--star-blue { display: none; }
+            &--circles { left: size(-60); top: size(-70); width: size(140); }
+            &--palm { bottom: size(-30); left: size(-10); width: size(130); }
+            &--spiral { right: size(-40); top: size(-50); width: size(120); }
+            &--leaf { bottom: size(-40); right: size(20); width: size(120); }
+            &--pebble { bottom: size(-50); right: size(-50); width: size(100); }
+        }
+
+        @include mobile {
+            &--star, &--star-blue, &--leaf { display: none; }
+            &--circles { left: size(-40); top: size(-40); width: size(90); }
+            &--palm { bottom: size(-20); left: size(-20); width: size(90); }
+            &--spiral { right: size(-30); top: size(-30); width: size(80); }
+            &--pebble { bottom: size(-40); right: size(-40); width: size(80); }
+        }
+    }
 
     @include mobile {
         padding: size(32) size(16);

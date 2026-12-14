@@ -1,0 +1,7 @@
+// Enquanto uma ação da avaliação (concluir, enviar, reabrir) não termina, os botões ficam esmaecidos e sem clique; a
+// classe vem do evaluation-submit-guard.js do plugin.
+.evaluation-actions--busy {
+    opacity: .55;
+    pointer-events: none;
+    transition: opacity .15s;
+}

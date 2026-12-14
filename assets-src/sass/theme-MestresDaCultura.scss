@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;600;700;800&display=swap');
+
+// A paleta do manual da Política Nacional para as Culturas Tradicionais & Populares.
+$cream-dark: #F4EDC6 !default;
+$yellow: #EBB62B !default;
+$orange: #E79838 !default;
+$rust: #D84F1D !default;
+$red: #C23F31 !default;
+$wine: #6E174A !default;
+$blue: #587E9F !default;
+$navy: #141C2E !default;
+$olive-light: #A0A01A !default;
+$moss: #365F17 !default;
+$olive: #818530 !default;
+$brown: #642B18 !default;
+$brown-dark: #3F1505 !default;
+
+// O creme mais claro, para fundo de texto.
+$cream: #FCFAED !default;
+
+// A primária repete a escala da secundária: vermelho-terra, vinho e creme. O -500 tem contraste de 4,5:1 com branco,
+// cinza claro e creme claro.
+$primary-500: $red !default;
+$primary-300: $cream-dark !default;
+$primary-700: $wine !default;
+
+$secondary-500: $red !default;
+$secondary-300: $cream-dark !default;
+$secondary-700: $wine !default;
+
+// Avisos informativos (mc-alert, info-message) em azul-marinho sobre o creme.
+$helper-500: $navy !default;
+$helper-300: $cream-dark !default;
+$helper-700: $navy !default;
+
+$opportunities-500: $red !default;
+$projects-500: $wine !default;
+$events-500: $rust !default;
+$spaces-500: $moss !default;
+
+// O vermelho das mensagens de erro e do "*obrigatório", com contraste de 4,5:1 sobre branco.
+$error: #B3261E !default;
+
+$font-body: 'Open Sans', sans-serif !default;
+$font-headings: 'Montserrat Alternates', 'Poppins', sans-serif !default;
+
+@import '../../../BaseV2/assets-src/sass/theme-BaseV2';
+
+@import './components/section-card';
+@import './components/check-row';
+@import './components/subtipologia-box';
+@import './components/mdc-acting-field';
+@import './components/mdc-selected-tree';
+@import './components/mdc-photo-viewer';
+@import './components/mdc-moderation-notice';
+@import './components/mdc-approved-change';
+@import './components/mdc-moderation-history';
+@import './components/mdc-id-card';
+@import './components/mdc-certificate';
+@import './components/mdc-portfolio';
+@import './components/mdc-moderation-queue-config';
+@import './components/mdc-panel-summary';
+@import './components/mdc-my-festivities';
+@import './components/mdc-places';
+@import './components/registration-moderation';
+@import './components/registration-form';
+@import './components/seal-relation-view';
+@import './components/mdc-master-profile';
+@import './components/entity-gallery-video';
+@import './components/mdc-tree-map';
+@import './components/mdc-tree-curation';
+@import './components/mdc-tree-search';
+@import './components/mdc-tree-node-panel';
+@import './components/mdc-tree-others';
+@import './components/mdc-tree-list';
+@import './components/field-group';
+@import './components/theme-logo';
+@import './components/mc-header-menu';
+@import './components/container';
+@import './components/tema-banner';
+@import './components/home-cadastro';
+@import './components/home-mestres';
+@import './components/home-festejos';
+@import './components/mdc-masters-search';
+@import './components/mdc-festivity-form';
+@import './components/mdc-festivity-profile';
+@import './components/mdc-festivities-search';
+@import './components/mdc-network-map';
+@import './components/main-footer';
+@import './components/panel';
+@import './components/entity-actions';
+@import './components/evaluation-actions';
+@import './components/opportunity-phases-config';
+
+// O BaseV2 agrupa small com os títulos e aplica a fonte de títulos nos dois.
+small {
+    font-family: var(--mc-font-body);
+}
+
+// As caixas de marcar e as opções são as do navegador, que as marca em azul.
+input[type='checkbox'],
+input[type='radio'] {
+    accent-color: var(--mc-secondary-500);
+}
+
+// Defeso eleitoral. Reversível: basta remover deste comentário até o fim do arquivo.
+$defeso-neutral: #f9f9f9;
+$defeso-title: #333333;
+$defeso-border: #dcdcdc;
+
+.home-entities__content--cards {
+    .card {
+        border: 1px solid $defeso-border;
+    }
+
+    // visibility, e não display, preserva a altura original do card.
+    .card__left--img {
+        background-color: $defeso-neutral;
+
+        img {
+            visibility: hidden;
+        }
+    }
+
+    // Sem a foto, o overlay de contraste escureceria o fundo neutro.
+    .card__left--content {
+        background-color: transparent;
+    }
+
+    .card__left--content-title .title {
+        color: $defeso-title;
+    }
+}

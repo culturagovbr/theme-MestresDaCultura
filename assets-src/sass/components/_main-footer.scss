@@ -1,0 +1,105 @@
+// Rodapé em azul-marinho, com a assinatura da Política Nacional na versão para fundo escuro e os textos em creme.
+.main-footer {
+    background: $navy;
+    color: $cream-dark;
+    gap: 0;
+    margin-top: size(40);
+    padding: size(32) size(24) 0;
+
+    a {
+        color: $cream-dark;
+    }
+
+    &__top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: size(24);
+        justify-content: space-between;
+        margin: 0 auto;
+        max-width: size(1170);
+        padding-bottom: size(24);
+        width: 100%;
+
+        @include mobile {
+            align-items: flex-start;
+            flex-direction: column;
+            padding: 0 size(16) size(24);
+        }
+    }
+
+    &__brand {
+        align-items: center;
+        display: flex;
+        gap: size(10);
+        text-decoration: none;
+
+        img {
+            height: size(44);
+        }
+    }
+
+    &__brand-text {
+        color: $orange;
+        display: flex;
+        flex-direction: column;
+        font-family: var(--mc-font-headings);
+        font-size: size(13);
+        line-height: 1.15;
+
+        strong {
+            font-weight: 700;
+        }
+    }
+
+    &__links {
+        display: flex;
+        flex-wrap: wrap;
+        font-size: size(13);
+        gap: size(16);
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    &__institution {
+        color: $cream-dark;
+        font-size: size(12);
+    }
+
+    // A marca da Política e a régua do governo numa linha, centralizadas, na altura dos logos da régua.
+    &__signatures {
+        align-items: center;
+        border-top: 1px solid rgba($cream-dark, 0.25);
+        display: flex;
+        flex-wrap: wrap;
+        gap: size(24);
+        justify-content: center;
+        margin: 0 auto;
+        max-width: size(1170);
+        padding: size(8) 0;
+        width: 100%;
+
+        &-bar {
+            display: block;
+            height: size(128);
+            max-width: 100%;
+        }
+
+        @include mobile {
+            flex-direction: column;
+            gap: 0;
+            padding: size(24) size(16) size(8);
+
+            .main-footer__signatures-bar {
+                height: auto;
+                max-width: size(360);
+                width: 100%;
+            }
+        }
+    }
+
+    &__reg {
+        background: $navy;
+        border-top: 1px solid rgba($cream-dark, 0.25);
+    }
+}

@@ -1,0 +1,77 @@
+// A assinatura da Política Nacional: a espiral (logo.image) e o nome em três linhas, a primeira em peso regular e as
+// outras duas em negrito, na cor da marca.
+.theme-logo {
+    align-items: center;
+    display: flex;
+    gap: size(10);
+    grid-template-columns: none;
+    max-width: none;
+
+    @include mobile {
+        flex-wrap: nowrap;
+        gap: size(8);
+    }
+
+    &__logo--img {
+        flex: 0 0 auto;
+        height: size(46);
+        max-height: none;
+
+        img {
+            height: 100%;
+            max-height: none;
+        }
+
+        @include mobile {
+            height: size(36);
+        }
+    }
+
+    &__text {
+        color: var(--mc-secondary-500);
+        font-family: var(--mc-font-headings);
+        font-size: size(14);
+        letter-spacing: 0;
+        line-height: 1.15;
+
+        @include mobile {
+            font-size: size(11);
+            min-width: 0;
+        }
+
+        &--title {
+            font-weight: 400;
+        }
+
+        &--subtitle {
+            font-family: var(--mc-font-headings);
+            font-size: inherit;
+            font-weight: 700;
+            white-space: pre-line;
+        }
+    }
+}
+
+// No celular, a assinatura no topo e no menu aberto, com as letras juntas e dentro da altura da barra.
+.mc-header-logo .theme-logo,
+.mc-header-menu.mobile .close .theme-logo {
+    @media (max-width: size(430)) {
+        gap: size(6);
+
+        .theme-logo__logo--img {
+            height: size(30);
+        }
+
+        .theme-logo__text {
+            font-size: size(10);
+            letter-spacing: 0;
+            line-height: 1.15;
+        }
+    }
+
+    @media (max-width: size(375)) {
+        .theme-logo__text {
+            font-size: size(9);
+        }
+    }
+}

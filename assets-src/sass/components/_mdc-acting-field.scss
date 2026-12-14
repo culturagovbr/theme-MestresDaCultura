@@ -1,0 +1,64 @@
+// Campo "Atuação Cultural" (mdc-acting-field e mdc-acting-list, do plugin MDC) e listas do cadastro do festejo
+// (.mdc-festivity-choices): linhas em .check-row, caixas aninhadas em .subtipologia-box e o "Outro" no .field do BaseV2.
+.mdc-acting-field,
+.mdc-festivity-choices {
+    display: flex;
+    flex-direction: column;
+    gap: size(12);
+
+    &__hint,
+    &__empty {
+        color: var(--mc-gray-700);
+        font-size: size(13);
+        margin: 0;
+    }
+
+    &__selected {
+        display: flex;
+        flex-direction: column;
+        gap: size(8);
+    }
+
+    &__selected-title {
+        font-size: size(13);
+        font-weight: 700;
+    }
+
+    // Com o erro no campo inteiro, os "Outro" mantêm o visual normal; a mensagem segue embaixo.
+    .field.error & .field input[type="text"],
+    &.field.error .field input[type="text"] {
+        background: none;
+        border: size(1) solid var(--mc-gray-500);
+        padding: size(14);
+    }
+
+    &__segment-title {
+        align-items: center;
+        cursor: pointer;
+        display: flex;
+        gap: size(10);
+    }
+}
+
+.mdc-acting-list {
+    display: flex;
+    flex-direction: column;
+
+    // O nome do nível com o "?" da explicação.
+    &__title {
+        color: var(--mc-gray-700);
+        display: block;
+        font-size: size(12);
+        font-weight: 700;
+        margin-bottom: size(4);
+    }
+
+    .mdc-help-text {
+        margin-top: 0;
+    }
+
+    // O "Outro" é um .field como os demais; só se afasta das opções acima dele.
+    & > .field {
+        margin-top: size(8);
+    }
+}

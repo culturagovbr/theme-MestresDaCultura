@@ -1,0 +1,197 @@
+// Certificado da mestra ou do mestre e do festejo (views/seal/mdc-certificate.php, do plugin MDC, que traz o @page):
+// a arte de 2000 x 1414 px numa folha A4 deitada. Os dados ficam nos espaços da arte, em proporção à folha.
+$certificate-ink: #45140d;
+$certificate-red: #df3d2d;
+$festivity-red: #d44132;
+$festivity-gold: #ffaa00;
+
+// Posição de um espaço da arte, em px da arte.
+@mixin certificate-spot($left, $top, $right, $height) {
+    top: calc(#{$top} / 1414 * 100%);
+    left: calc(#{$left} / 2000 * 100%);
+    width: calc(#{$right - $left} / 2000 * 100%);
+    height: calc(#{$height} / 1414 * 100%);
+}
+
+// Texto em até $lines linhas, com reticências na última.
+@mixin certificate-lines($lines) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: $lines;
+    line-clamp: $lines;
+    white-space: normal;
+}
+
+// Espaço que cresce para cima a partir da base $bottom, em px da arte.
+@mixin certificate-rising($left, $bottom, $right, $lines) {
+    @include certificate-lines($lines);
+    top: auto;
+    bottom: calc(#{1414 - $bottom} / 1414 * 100%);
+    left: calc(#{$left} / 2000 * 100%);
+    width: calc(#{$right - $left} / 2000 * 100%);
+}
+
+.mdc-certificate {
+    display: flow-root;
+    padding: 0 size(16) size(48);
+    background: var(--mc-gray-100);
+
+    &__sheet {
+        position: relative;
+        container-type: inline-size;
+        max-width: size(1000);
+        margin: 0 auto;
+        aspect-ratio: 2000 / 1414;
+        overflow: hidden;
+        background: var(--mc-white);
+        color: $certificate-ink;
+        font-family: var(--mc-font-body);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+
+        h1,
+        p {
+            position: absolute;
+            margin: 0;
+            overflow: hidden;
+            font-family: inherit;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+
+    &__art {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+    }
+
+    // Nome à esquerda; embaixo, o nome completo à esquerda e o ID à direita.
+    &__name,
+    &__full-name,
+    &__network-id {
+        color: $certificate-red;
+        text-transform: uppercase;
+    }
+
+    // A letra do nome diminui com o tamanho dele; nos maiores, o nome sobe em mais linhas.
+    &__sheet &__name {
+        @include certificate-rising(219, 514, 1747, 1);
+        font-size: 2.6cqw;
+        font-weight: 800;
+        line-height: 1.4;
+
+        &--long { font-size: 2.2cqw; }
+        &--longer { font-size: 1.9cqw; }
+        &--longest { -webkit-line-clamp: 3; line-clamp: 3; font-size: 1.4cqw; }
+        &--max { -webkit-line-clamp: 4; line-clamp: 4; font-size: 1.05cqw; }
+    }
+
+    &__sheet &__full-name {
+        @include certificate-spot(219, 516, 1430, 48);
+        font-size: 1.65cqw;
+        line-height: 1.4;
+
+        &--long { font-size: 1.35cqw; }
+
+        &--longer {
+            @include certificate-lines(2);
+            height: auto;
+            font-size: 1.1cqw;
+        }
+
+        &--max {
+            @include certificate-lines(3);
+            height: auto;
+            font-size: 0.9cqw;
+        }
+    }
+
+    &__sheet &__network-id {
+        @include certificate-spot(1440, 516, 1747, 48);
+        font-size: 1.65cqw;
+        font-weight: 700;
+        line-height: 1.4;
+        text-align: right;
+    }
+
+    // Localização e emissão em cima das linhas da arte.
+    &__sheet &__value {
+        font-size: 1.6cqw;
+        font-weight: 700;
+        line-height: 2.4cqw;
+
+        &--city { @include certificate-spot(219, 800, 1069, 48); }
+        &--issued { @include certificate-spot(1203, 800, 1745, 48); }
+    }
+
+    &__profile {
+        position: absolute;
+        @include certificate-spot(727, 919, 867, 137);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.6cqw;
+        background: $rust;
+        color: var(--mc-white);
+        font-size: 1.3cqw;
+        font-weight: 700;
+        line-height: 1.2;
+        text-align: center;
+        text-decoration: none;
+
+        &:focus-visible {
+            outline: 3px solid $navy;
+            outline-offset: 2px;
+        }
+    }
+
+    &__qrcode {
+        position: absolute;
+        top: calc(919 / 1414 * 100%);
+        left: calc(892 / 2000 * 100%);
+        width: calc(140 / 2000 * 100%);
+        aspect-ratio: 1;
+
+        svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    &__sheet &__help {
+        @include certificate-spot(1058, 924, 1290, 132);
+        font-size: 1.15cqw;
+        font-style: italic;
+        line-height: 1.6cqw;
+        white-space: normal;
+    }
+
+    // Festejo: nome à direita, com o ID embaixo.
+    &--festivity &__sheet &__name {
+        bottom: calc(#{1414 - 493} / 1414 * 100%);
+        width: calc(#{1767 - 219} / 2000 * 100%);
+        color: $festivity-red;
+        font-weight: 700;
+        text-align: right;
+    }
+
+    &--festivity &__sheet &__network-id {
+        @include certificate-spot(1000, 495, 1767, 52);
+        color: $festivity-gold;
+        font-size: 1.85cqw;
+    }
+
+    @media print {
+        padding: 0;
+        background: none;
+
+        &__sheet {
+            width: 297mm;
+            max-width: none;
+        }
+    }
+}

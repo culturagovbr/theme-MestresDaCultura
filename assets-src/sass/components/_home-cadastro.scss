@@ -1,0 +1,24 @@
+// As duas chamadas de cadastro lado a lado, na largura toda, logo abaixo do banner.
+.home-cadastro {
+    display: grid;
+    gap: size(24);
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, 1fr);
+
+    @include mobile {
+        grid-template-columns: 1fr;
+        gap: size(16);
+    }
+
+    .section-card {
+        border-top: size(4) solid var(--mc-secondary-500);
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 0;
+    }
+
+    // Os botões alinhados na base dos dois cartões.
+    .button {
+        margin-top: auto;
+    }
+}

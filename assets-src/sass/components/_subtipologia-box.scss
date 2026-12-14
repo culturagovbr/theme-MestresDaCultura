@@ -1,0 +1,12 @@
+// Caixa que abre debaixo de um item marcado e lista o nível seguinte da árvore de atuação.
+.subtipologia-box {
+    background: var(--mc-gray-100);
+    border-radius: size(4);
+    margin-top: size(8);
+    padding: size(12) size(16);
+
+    // No celular, cada nível entra menos, para o texto caber até a Atividade.
+    @media (max-width: size(600)) {
+        padding: size(10) size(8) size(10) size(10);
+    }
+}

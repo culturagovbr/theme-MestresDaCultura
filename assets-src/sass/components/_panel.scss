@@ -1,0 +1,222 @@
+// O ul do breadcrumb é absoluto no BaseV2 para sobrepor a capa das entidades; no painel
+// não há capa, e ele precisa ocupar espaço no fluxo.
+.panel-breadcrumb {
+    .mc-breadcrumb ul {
+        gap: size(6);
+        padding: size(12) size(24);
+        position: static;
+    }
+
+    .mc-breadcrumb li {
+        color: var(--mc-gray-700);
+        font-weight: 600;
+
+        &:last-child {
+            color: var(--mc-black);
+            font-weight: 700;
+        }
+    }
+
+    .mc-breadcrumb a {
+        font-size: size(12);
+    }
+}
+
+// A coluna do painel encolhe até a largura da tela e as abas das listas rolam por dentro.
+.panel__main {
+    min-width: 0;
+}
+
+// O BaseV2 pinta o body com meio branco e meio cinza para as duas colunas do painel
+// sangrarem até a borda. Aqui o painel é uma caixa centrada, e o fundo é branco liso.
+.controller-panel.action-index {
+    background: var(--mc-white);
+}
+
+.panel {
+    gap: size(32);
+    grid-template-columns: size(280) 1fr;
+    max-width: size(1170);
+    padding: size(40) size(16);
+
+    @include mobile {
+        grid-template-columns: 1fr;
+        padding: size(20) size(16);
+    }
+}
+
+.panel__sidebar {
+    background: var(--mc-gray-100);
+    border-radius: var(--mc-border-radius-sm);
+    border-right: none;
+    height: fit-content;
+    padding: size(20);
+
+    // O BaseV2 esconde o menu no mobile; sem isso a caixa ficaria visível e vazia.
+    @include mobile {
+        display: none;
+    }
+}
+
+.panel-nav {
+    height: auto;
+    padding: 0;
+
+    h3 {
+        font-size: size(13);
+        margin-bottom: size(12);
+        margin-top: size(24);
+        padding: 0;
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    ul {
+        gap: size(6);
+    }
+
+    a,
+    &__item--pending {
+        align-items: center;
+        border-radius: size(6);
+        cursor: pointer;
+        display: flex;
+        font-size: size(14);
+        font-weight: 600;
+        gap: size(12);
+        padding: size(12);
+
+        .iconify {
+            color: var(--mc-secondary-500);
+            flex-shrink: 0;
+            height: size(20);
+            margin-right: 0;
+            width: size(20);
+        }
+    }
+
+    a:focus,
+    a:hover {
+        background-color: var(--mc-gray-100);
+        color: inherit;
+    }
+
+    &__item--pending {
+        color: var(--mc-gray-500);
+        cursor: default;
+    }
+
+    // O BaseV2 troca o ícone do grupo do usuário para branco no hover, e aqui o realce é claro.
+    &__right--user li:focus .iconify,
+    &__right--user li:hover .iconify {
+        color: var(--mc-secondary-500);
+    }
+
+    // A página atual no fundo claro da secundária, com texto escuro.
+    a.active,
+    a.active:focus,
+    a.active:hover {
+        background-color: var(--mc-secondary-300);
+        color: var(--mc-low-500);
+    }
+}
+
+// Mesmo componente, dois fundos: no cabeçalho o menu abre sobre branco, na barra lateral
+// sobre cinza — lá o realce claro precisa ser o branco para aparecer.
+.panel__sidebar .panel-nav a:focus,
+.panel__sidebar .panel-nav a:hover {
+    background-color: var(--mc-white);
+}
+
+.panel--meus-cadastros {
+    &__title {
+        font-size: size(20);
+        margin-bottom: size(16);
+    }
+
+    &__empty {
+        color: var(--mc-gray-700);
+        font-size: size(13);
+    }
+
+    .mc-card {
+        border-radius: var(--mc-border-radius-xs);
+        box-shadow: var(--mc-shadow-lv1);
+        padding: 0;
+    }
+
+    .mc-card__content {
+        display: block;
+        padding: 0;
+    }
+}
+
+.registro-row {
+    align-items: center;
+    border-bottom: var(--mc-border-hairline) var(--mc-gray-100);
+    color: inherit;
+    display: flex;
+    justify-content: space-between;
+    padding: size(16);
+    text-decoration: none;
+    transition: background-color 0.2s ease-in-out;
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    &:hover {
+        background-color: var(--mc-gray-100);
+    }
+
+    &__title {
+        font-family: var(--mc-font-headings);
+        font-size: size(15);
+        font-weight: 700;
+    }
+
+    &__meta {
+        color: var(--mc-gray-700);
+        font-size: size(12);
+    }
+
+    // O BaseV2 centraliza o status com margem automática; aqui ele fica na borda.
+    .mc-status {
+        font-size: size(14);
+        margin: 0;
+    }
+
+    // Devolvido pela moderação em laranja.
+    &--pending .mc-status {
+        color: var(--mc-warning-700);
+    }
+
+    // Festejo publicado em verde, como os status de sucesso.
+    &--published .mc-status {
+        color: var(--mc-success-500);
+    }
+
+    // Festejo e rascunho têm ações em vez de a linha toda ser o link; no celular elas descem.
+    &--festivity,
+    &--draft {
+        flex-wrap: wrap;
+        gap: size(12);
+
+        &:hover {
+            background-color: transparent;
+        }
+    }
+
+    &__actions {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: size(8);
+    }
+}
+
+.panel--meus-cadastros .mc-card + .mc-card {
+    margin-top: size(16);
+}

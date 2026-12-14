@@ -1,0 +1,176 @@
+// Carteirinha da mestra (views/mdc/id-card.php, do plugin MDC): frente e verso na proporção da arte, lado a lado numa
+// folha A4. Os dados ficam nas faixas da arte, com posição e letra em proporção ao lado.
+$id-card-width: 100mm;
+$id-card-ink: #45140d;
+
+// Posição de uma faixa da arte de 2000 x 1414 px.
+@mixin id-card-spot($left, $top, $right) {
+    top: calc(#{$top} / 1414 * 100%);
+    left: calc(#{$left} / 2000 * 100%);
+    width: calc(#{$right - $left} / 2000 * 100%);
+    height: calc(58 / 1414 * 100%);
+}
+
+.mdc-id-card {
+    display: flow-root;
+    padding-bottom: size(48);
+    background: var(--mc-gray-100);
+
+    &__sheet {
+        width: 210mm;
+        min-height: 130mm;
+        margin: 0 auto;
+        padding: 18mm 5mm;
+        background: var(--mc-white);
+        color: $navy;
+        font-family: var(--mc-font-headings);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+
+        h1,
+        p {
+            margin: 0;
+            font-family: inherit;
+        }
+
+        h1 {
+            color: $red;
+            font-size: 16pt;
+            font-weight: 800;
+        }
+
+        .mdc-id-card__help {
+            margin: 2mm 0 10mm;
+            font-size: 10pt;
+        }
+    }
+
+    // A linha de recorte em volta e a da dobra no meio.
+    &__pair {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(2, $id-card-width);
+        width: 2 * $id-card-width;
+        outline: 0.25mm dashed var(--mc-gray-700);
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: -4mm;
+            bottom: -4mm;
+            left: 50%;
+            border-left: 0.25mm dashed var(--mc-gray-700);
+        }
+    }
+
+    &__side {
+        position: relative;
+        container-type: inline-size;
+        aspect-ratio: 2000 / 1414;
+        overflow: hidden;
+        background: #fefdfd;
+        color: $id-card-ink;
+
+        &--back {
+            color: $navy;
+        }
+    }
+
+    &__art {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+    }
+
+    &__portrait {
+        position: absolute;
+        top: calc(400 / 1414 * 100%);
+        left: calc(138 / 2000 * 100%);
+        width: calc(206 / 2000 * 100%);
+        height: calc(272 / 1414 * 100%);
+        overflow: hidden;
+        border-radius: 1.6cqw;
+        background: #fefdfd;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &__qrcode {
+        position: absolute;
+        top: calc(540 / 1414 * 100%);
+        left: calc(79 / 2000 * 100%);
+        width: calc(328 / 2000 * 100%);
+        aspect-ratio: 1;
+
+        svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    &__sheet &__value {
+        position: absolute;
+        padding: 0 1.2cqw;
+        overflow: hidden;
+        font-size: 2.4cqw;
+        font-weight: 700;
+        line-height: 2.9cqw;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        &--long { font-size: 2.1cqw; }
+        &--longer { font-size: 1.8cqw; }
+
+        &--name { @include id-card-spot(277, 712, 1590); }
+        &--activities { @include id-card-spot(484, 803, 1797); }
+        &--city { @include id-card-spot(343, 945, 1050); }
+        &--network-id { @include id-card-spot(294, 1042, 1607); }
+        &--full-name { @include id-card-spot(837, 536, 1857); }
+        &--cpf { @include id-card-spot(622, 631, 1264); }
+        &--birth { @include id-card-spot(914, 725, 1264); }
+        &--issued { @include id-card-spot(694, 820, 1179); }
+        &--valid { @include id-card-spot(1450, 820, 1857); }
+    }
+
+    // Na tela estreita, a frente em cima do verso, na largura da tela.
+    @media screen and (max-width: size(820)) {
+        &__sheet {
+            width: auto;
+            min-height: 0;
+            padding: size(24) size(16);
+        }
+
+        &__pair {
+            grid-template-columns: minmax(0, $id-card-width);
+            width: min(100%, #{$id-card-width});
+            margin: 0 auto;
+
+            &::after { display: none; }
+        }
+    }
+
+    @media print {
+        margin: 0;
+        padding: 0;
+        background: none;
+        page: portfolio;
+
+        &__sheet {
+            margin: 0;
+        }
+    }
+}
+
+@media print {
+    body:has(.mdc-id-card) .mdc-id-card .mdc-certificate-actions {
+        display: none;
+    }
+}

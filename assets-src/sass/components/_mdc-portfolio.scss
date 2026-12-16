@@ -72,14 +72,13 @@
         pointer-events: none;
 
         &--spiral { top: -36mm; right: -34mm; width: 232mm; }
-        &--pebble { top: 34mm; left: 20mm; width: 13mm; }
         &--star-blue { top: 56mm; left: 38mm; width: 8mm; }
         &--star { right: 22mm; bottom: 66mm; width: 10mm; }
-        &--swirl { z-index: 1; top: -14mm; right: -14mm; width: 58mm; }
+        &--swirl { z-index: 1; top: 6mm; right: 8mm; width: 42mm; }
         &--star-light { z-index: 1; top: 14mm; right: 54mm; width: 11mm; }
-        &--star-sky { z-index: 1; top: 38mm; right: 9mm; width: 7mm; }
-        &--circles { right: -22mm; bottom: 52mm; width: 62mm; }
-        &--leaf { right: -12mm; bottom: 46mm; width: 86mm; }
+        &--star-sky { z-index: 1; top: 48mm; right: 24mm; width: 7mm; }
+        &--circles { right: 8mm; bottom: 52mm; width: 50mm; }
+        &--leaf { right: 8mm; bottom: 46mm; width: 70mm; }
         &--pebble-path { top: 22mm; right: 26mm; width: 14mm; }
         &--plant { right: 33mm; bottom: 44mm; width: 17mm; }
         &--plant-olive { right: 4mm; bottom: 44mm; width: 28mm; }
@@ -513,7 +512,6 @@
 
             &__art { display: none; }
             &__art--spiral { display: block; top: size(-90); right: size(-120); width: size(560); }
-            &__art--pebble { display: block; top: size(60); left: size(24); width: size(30); }
 
             &__sheet--story > .mdc-portfolio__story {
                 width: auto;
